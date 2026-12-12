@@ -83,6 +83,18 @@ jobs:
             -Recurse `
             -Force
 
+      - name: Set up Python (must match the version NVDA ships)
+        if: steps.current.outputs.skip != 'true'
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+
+      - name: Stop NVDA signalling the Ease of Access Center
+        if: steps.current.outputs.skip != 'true'
+        shell: pwsh
+        run: |
+          python scripts/disable-ease-of-access-notify.py nvda/library.zip
+
       - name: Record version
         if: steps.current.outputs.skip != 'true'
         shell: pwsh

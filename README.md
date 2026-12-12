@@ -4,6 +4,10 @@
 
 This repo hosts a built, portable copy of NVDA, configured for optimal use with Guidepup. This can be found in the [`./nvda`](./nvda) directory.
 
+## Changes to NVDA
+
+Guidepup NVDA does not notify the Windows Ease of Access Center on startup to prevent the Settings app from being opened and covering the application under test.
+
 ## License
 
 - [License](./LICENSE)
